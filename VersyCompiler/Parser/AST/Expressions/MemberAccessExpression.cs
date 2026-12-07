@@ -10,8 +10,6 @@ public class MemberAccessExpression : Expression {
         this.left      = left;
         this.right     = right;
     }
-
-    public void expression() {
-        
-    }
+    
+    public void expression() { }
 }

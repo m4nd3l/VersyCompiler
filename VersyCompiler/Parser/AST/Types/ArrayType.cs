@@ -9,6 +9,5 @@ public class ArrayType : Type {
         this.size = size;
     }
 
-    public void type() {
-    }
+    public void type() { }
 }

@@ -41,6 +41,7 @@ public enum Tokens {
     IDENTIFIER,                 // Ex. Variable name, function name etc...
     NUMBER,                     // 1
     STRING,                     // "Hello\nWorld!"
+    CHAR,                       // 'a'
     NULL,                       // null
     TRUE,                       // true
     FALSE,                      // false

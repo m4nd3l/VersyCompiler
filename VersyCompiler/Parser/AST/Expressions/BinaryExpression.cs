@@ -13,7 +13,5 @@ public class BinaryExpression : Expression {
         this.right     = right;
     }
 
-    public void expression() {
-        
-    }
+    public void expression() { }
 }

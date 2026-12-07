@@ -45,6 +45,7 @@ public class VersyParser {
         // Literals & Identifiers
         nud(Tokens.NUMBER,  expressionParser.parsePrimaryExpression);
         nud(Tokens.STRING,  expressionParser.parsePrimaryExpression);
+        nud(Tokens.CHAR,  expressionParser.parsePrimaryExpression);
         nud(Tokens.IDENTIFIER,  expressionParser.parsePrimaryExpression);
         
         nud(Tokens.MINUS,  expressionParser.parsePrefixExpression);

@@ -3,11 +3,7 @@
 public class NumberExpression : Expression {
     public double value { get; set; }
 
-    public NumberExpression(double value) {
-        this.value = value;
-    }
+    public NumberExpression(double value) { this.value = value; }
 
-    public void expression() {
-        
-    }
+    public void expression() { }
 }

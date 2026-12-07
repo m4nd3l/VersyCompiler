@@ -11,6 +11,5 @@ public class PostfixExpression : Expression {
         this.left = left;
     }
 
-    public void expression() {
-    }
+    public void expression() { }
 }

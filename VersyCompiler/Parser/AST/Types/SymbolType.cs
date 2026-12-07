@@ -7,6 +7,5 @@ public class SymbolType : Type {
         this.name = name;
     }
 
-    public void type() {
-    }
+    public void type() { }
 }

@@ -1,0 +1,16 @@
+const pi: decimal = 3.14159;
+var radius: int = 15;
+
+var area: decimal = (radius ^ 2) * pi;
+var circumference: decimal = 2 * radius * pi;
+
+var isGreaterThan30: bool = circumference > 30;
+var result: string;
+
+if (isGreaterThan30) {
+    result = "The circumference is greater than 30.";
+} elif (circumference >= 15) {
+    result = "The circumference is greater or equal to 15.";
+} else {
+    result = "The circumference isn't bigger than 15.";
+}

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "jF+LGsNmmR4=",
+  "dgSpecHash": "YsNm9C3YyfA=",
   "success": true,
-  "projectFilePath": "C:\\Users\\m4nd3l\\Documents\\Dati\\CSharp\\Versy\\VersyCompiler\\VersyCompiler.csproj",
+  "projectFilePath": "C:\\Users\\m4nd3l\\Documents\\Dati\\Coding\\CSharp\\Versy\\VersyCompiler\\VersyCompiler.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\m4nd3l\\.nuget\\packages\\dumpify\\0.7.1-beta.1\\dumpify.0.7.1-beta.1.nupkg.sha512",
     "C:\\Users\\m4nd3l\\.nuget\\packages\\mediatr\\8.1.0\\mediatr.8.1.0.nupkg.sha512",
@@ -39,7 +39,11 @@
     "C:\\Users\\m4nd3l\\.nuget\\packages\\system.security.accesscontrol\\5.0.0\\system.security.accesscontrol.5.0.0.nupkg.sha512",
     "C:\\Users\\m4nd3l\\.nuget\\packages\\system.security.principal.windows\\5.0.0\\system.security.principal.windows.5.0.0.nupkg.sha512",
     "C:\\Users\\m4nd3l\\.nuget\\packages\\system.threading.channels\\6.0.0\\system.threading.channels.6.0.0.nupkg.sha512",
-    "C:\\Users\\m4nd3l\\.nuget\\packages\\system.threading.tasks.extensions\\4.5.4\\system.threading.tasks.extensions.4.5.4.nupkg.sha512"
+    "C:\\Users\\m4nd3l\\.nuget\\packages\\system.threading.tasks.extensions\\4.5.4\\system.threading.tasks.extensions.4.5.4.nupkg.sha512",
+    "C:\\Users\\m4nd3l\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\m4nd3l\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\m4nd3l\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512",
+    "C:\\Users\\m4nd3l\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.34\\microsoft.netcore.app.host.win-x64.8.0.34.nupkg.sha512"
   ],
   "logs": []
 }

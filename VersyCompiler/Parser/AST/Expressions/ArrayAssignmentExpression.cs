@@ -3,11 +3,7 @@
 public class ArrayAssignmentExpression : Expression {
     public List<Expression> value   { get; set; }
 
-    public ArrayAssignmentExpression(List<Expression> value) {
-        this.value     = value;
-    }
+    public ArrayAssignmentExpression(List<Expression> value) { this.value = value; }
 
-    public void expression() {
-        
-    }
+    public void expression() { }
 }

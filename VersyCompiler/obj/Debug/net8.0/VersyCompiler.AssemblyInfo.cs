@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VersyCompiler")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+28d496a4f88310be3e4428941fbdbbba3aa63c95")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ec02bd30e2ada895238c09a5bb14aef83e388d7d")]
 [assembly: System.Reflection.AssemblyProductAttribute("VersyCompiler")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VersyCompiler")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

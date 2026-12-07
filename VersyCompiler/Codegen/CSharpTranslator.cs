@@ -16,9 +16,7 @@ public class CSharpTranslator : Translator {
     private int            indent        { get; set; } = 0;
 
 
-    public CSharpTranslator(BlockStatement AST) {
-        this.AST       = AST;
-    }
+    public CSharpTranslator(BlockStatement AST) { this.AST = AST; }
     
     public string translate() {
         code.Clear();
@@ -188,6 +186,7 @@ public class CSharpTranslator : Translator {
         return expression switch {
             NumberExpression number                        => $"{number.value}",
             StringExpression @string                       => $"\"{@string.value}\"",
+            CharExpression @char                           => $"'{@char.value}'",
             PrefixExpression prefix                        => $"{prefix.Operator.codeReference} {translateExpression(prefix.right)}",
             PostfixExpression postfix                      => $"{translateExpression(postfix.left)} {postfix.Operator.codeReference}",
             SymbolExpression symbol                        => $"{symbol.value}",
@@ -199,7 +198,7 @@ public class CSharpTranslator : Translator {
             CallFunctionExpression callFunc                => $"{translateCallFunctionExpression(callFunc)}",
             MemberAccessExpression member                  => $"{translateExpression(member.left)}.{translateExpression(member.right)}",
             VariableInitializationViaConstructor viaConstr => $"{translateVariableInitializationViaConstructorExpression(viaConstr)}",
-                                          _                => throw new UnknownExpressionException(),
+            _                                              => throw new UnknownExpressionException(),
         };
     }
 

@@ -58,6 +58,7 @@ public class ExpressionParser {
         return oldToken.type switch {
             Tokens.NUMBER     => new NumberExpression((double) oldToken.value),
             Tokens.STRING     => new StringExpression((string) oldToken.value),
+            Tokens.CHAR       => new CharExpression((char) oldToken.value),
             Tokens.IDENTIFIER => new SymbolExpression((string) oldToken.value),
         };
     }

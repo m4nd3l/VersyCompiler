@@ -9,7 +9,5 @@ public class IndexAccessExpression : Expression {
         this.index = index;
     }
 
-    public void expression() {
-        
-    }
+    public void expression() { }
 }

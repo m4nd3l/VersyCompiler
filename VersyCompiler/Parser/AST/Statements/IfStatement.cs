@@ -11,7 +11,5 @@ public class IfStatement : Statement {
         this.elses     = elses;
     }
 
-    public void statement() {
-        
-    }
+    public void statement() { }
 }

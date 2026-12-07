@@ -33,6 +33,7 @@ public class VersyLexer {
     private Token getNextToken() {
         // END OF FILE
         if (currentPosition >= sourceCode.Length) return createToken(Tokens.END_OF_FILE, "\0", null);
+        // NEW LINE
         if (getCurrentChar() == '\n') {
             advance();
             currentLine++;
@@ -40,7 +41,24 @@ public class VersyLexer {
             return getNextToken();
         }
         #region DATA TYPES
-        // NUMBER
+        // NUMBER (Hexadecimal)
+        if (getCurrentChar() == '0' && Char.ToLower(getNextChar()) == 'x') {
+            int startPosition = currentPosition;
+            advance(); // Skips 0
+            advance(); // Skips x
+            
+            while (true) {
+                char c = getCurrentChar();
+                if ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')) advance();
+                else break;
+            }
+
+            int length = currentPosition - startPosition;
+            string numberStr = sourceCode.Substring(startPosition, length);
+            double value = Convert.ToDouble(Convert.ToInt64(numberStr.Substring(2), 16));
+            return createTokenaa(Tokens.NUMBER, numberStr, value, convertToLinePos(startPosition));
+        }
+        // NUMBER (Decimal / Scientific)
         if (Char.IsDigit(getCurrentChar())) {
             int startPosition = currentPosition;
             
@@ -49,6 +67,16 @@ public class VersyLexer {
             if (getCurrentChar() == '.' && Char.IsDigit(getNextChar())) {
                 advance();
                 while (Char.IsDigit(getCurrentChar())) advance();
+            }
+
+            // Scientific notation (e / E)
+            if (Char.ToLower(getCurrentChar()) == 'e') {
+                char next = getNextChar();
+                if (next == '+' || next == '-' || Char.IsDigit(next)) {
+                    advance(); // Skips 'e'
+                    if (getCurrentChar() == '+' || getCurrentChar() == '-') advance();
+                    while (Char.IsDigit(getCurrentChar())) advance();
+                }
             }
 
             int length = currentPosition - startPosition;
@@ -82,6 +110,15 @@ public class VersyLexer {
                         case '\\': sb.Append('\\'); break;
                         case '"':  sb.Append('"'); break;
                         case '0':  sb.Append('\0'); break;
+                        case 'u':
+                            if (currentPosition + 4 < sourceCode.Length) {
+                                string hexString = sourceCode.Substring(currentPosition + 1, 4);
+                                if (int.TryParse(hexString, System.Globalization.NumberStyles.HexNumber, null, out int unicodeValue)) {
+                                    sb.Append((char)unicodeValue);
+                                    currentPosition += 4;
+                                }
+                            }
+                            break;
                         default: 
                             sb.Append('\\').Append(escapeChar); 
                             break;
@@ -95,11 +132,63 @@ public class VersyLexer {
             }
 
             string code = sourceCode.Substring(startPosition, currentPosition - startPosition);
-            if (!closed) errors.Add(new MissingQuotationMarkError(code, currentLine, convertToLinePos(startPosition), 
-                                                             convertToLinePos(currentPosition)));
+            if (!closed)
+                errors.Add(new MissingQuotationMarkError(code, currentLine, convertToLinePos(startPosition), convertToLinePos(currentPosition)));
+            
             string value = sb.ToString();
 
             return createTokenaa(Tokens.STRING, code, value, convertToLinePos(startPosition));
+        }
+        // CHAR
+        if (getCurrentChar() == '\'') {
+            int startPosition = currentPosition;
+            advance(); // Skips first '
+            char value = '\0';
+            bool closed = false;
+            
+            if (currentPosition < sourceCode.Length) {
+                char c = getCurrentChar();
+                if (c == '\\') {
+                    advance(); // Skips \
+                    char escapeChar = getCurrentChar();
+                    if (escapeChar == 'u') {
+                        if (currentPosition + 4 < sourceCode.Length) {
+                            string hexString = sourceCode.Substring(currentPosition + 1, 4);
+                            if (int.TryParse(hexString, System.Globalization.NumberStyles.HexNumber, null, out int unicodeValue)) {
+                                value = (char)unicodeValue;
+                                currentPosition += 4;
+                            }
+                        }
+                    }
+                    else {
+                        value = escapeChar switch {
+                            'n' => '\n',
+                            't' => '\t',
+                            'r' => '\r',
+                            '\\' => '\\',
+                            '\'' => '\'',
+                            '0' => '\0',
+                            _ => escapeChar
+                        };
+                    }
+                    advance(); // Skip decoded char or 'u'
+                }
+                else if (c != '\'') {
+                    value = c;
+                    advance(); // Skip character content
+                }
+                
+                if (getCurrentChar() == '\'') {
+                    advance(); // Skips closing '
+                    closed = true;
+                }
+            }
+
+            string code = sourceCode.Substring(startPosition, currentPosition - startPosition);
+            if (!closed)
+                errors.Add(new MissingQuotationMarkError(code, currentLine, convertToLinePos(startPosition), convertToLinePos(currentPosition)));
+
+            return createTokenaa(Tokens.CHAR, code, value, convertToLinePos(startPosition));
         }
         #endregion
         #region COMPARISON
@@ -196,12 +285,13 @@ public class VersyLexer {
             return createTokenaa(Tokens.POWER, "^", null);
         }
         #endregion
-        // DOLLAR
+        #region DOLLAR
         if (getCurrentChar() == '$') {
             advance();
             return createTokenaa(Tokens.DOLLAR, "$", null);
         }
-        // IDENTIFIER
+        #endregion
+        #region IDENTIFIER
         if (Char.IsLetter(getCurrentChar()) || getCurrentChar() == '_') {
             int startPosition = currentPosition;
             
@@ -216,7 +306,8 @@ public class VersyLexer {
             
             return createTokenaa(Tokens.IDENTIFIER, name, name, startPosition);
         }
-        // ||
+        #endregion
+        #region ||
         if (getCurrentChar() == '|') {
             if (getNextChar() == '|') {
                 advance(); 
@@ -224,7 +315,8 @@ public class VersyLexer {
                 return createTokenaa(Tokens.OR, "||", null, currentLinePosition - 2);
             }
         }
-        // &&
+        #endregion
+        #region &&
         if (getCurrentChar() == '&') {
             if (getNextChar() == '&') {
                 advance();
@@ -232,7 +324,8 @@ public class VersyLexer {
                 return createTokenaa(Tokens.AND, "&&", null, currentLinePosition - 2);
             }
         }
-        // SYMBOLS
+        #endregion
+        #region SYMBOLS
         Token? operatorToken = getCurrentChar() switch {
             '(' => createToken(Tokens.LPAREN, "(", null),
             ')' => createToken(Tokens.RPAREN, ")", null),
@@ -251,12 +344,14 @@ public class VersyLexer {
         };
         
         if (operatorToken != null) { advance(); return operatorToken; }
-        // UNKNOWN
+        #endregion
+        #region UNKNOWN
         char unknownChar = getCurrentChar();
         int errorPos = currentPosition;
         advance();
         var token =  createToken(Tokens.UNKNOWN, unknownChar.ToString(), null, errorPos);
         errors.Add(new UnrecognizedTokenError(token, unknownChar.ToString(), currentLine, currentLinePosition - 1, currentLinePosition));
+        #endregion
         return token;
     }
     

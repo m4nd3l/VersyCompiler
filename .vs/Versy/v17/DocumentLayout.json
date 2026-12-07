@@ -3,8 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\m4nd3l\\Documents\\Dati\\CSharp\\Versy\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4868FA60-1B5A-4646-B361-F6343ED7AB9B}|Versy\\Versy.csproj|c:\\users\\m4nd3l\\documents\\dati\\csharp\\versy\\versy\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4868FA60-1B5A-4646-B361-F6343ED7AB9B}|Versy\\Versy.csproj|solutionrelative:versy\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4868FA60-1B5A-4646-B361-F6343ED7AB9B}|VersyCompiler\\VersyCompiler.csproj|c:\\users\\m4nd3l\\documents\\dati\\csharp\\versy\\versycompiler\\compiler\\csharpcompiler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4868FA60-1B5A-4646-B361-F6343ED7AB9B}|VersyCompiler\\VersyCompiler.csproj|solutionrelative:versycompiler\\compiler\\csharpcompiler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\m4nd3l\\Documents\\Dati\\CSharp\\Versy\\Versy\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Versy\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -23,15 +27,26 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "CSharpCompiler.cs",
+              "DocumentMoniker": "C:\\Users\\m4nd3l\\Documents\\Dati\\CSharp\\Versy\\VersyCompiler\\Compiler\\CSharpCompiler.cs",
+              "RelativeDocumentMoniker": "VersyCompiler\\Compiler\\CSharpCompiler.cs",
+              "ToolTip": "C:\\Users\\m4nd3l\\Documents\\Dati\\CSharp\\Versy\\VersyCompiler\\Compiler\\CSharpCompiler.cs",
+              "RelativeToolTip": "VersyCompiler\\Compiler\\CSharpCompiler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-21T17:07:09.036Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\m4nd3l\\Documents\\Dati\\CSharp\\Versy\\Versy\\Program.cs",
               "RelativeDocumentMoniker": "Versy\\Program.cs",
               "ToolTip": "C:\\Users\\m4nd3l\\Documents\\Dati\\CSharp\\Versy\\Versy\\Program.cs",
               "RelativeToolTip": "Versy\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-23T20:02:56.705Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-23T20:02:56.705Z"
             }
           ]
         }

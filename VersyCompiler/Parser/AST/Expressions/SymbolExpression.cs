@@ -3,11 +3,7 @@
 public class SymbolExpression : Expression {
     public string value { get; set; }
 
-    public SymbolExpression(string value) {
-        this.value = value;
-    }
+    public SymbolExpression(string value) { this.value = value; }
 
-    public void expression() {
-        
-    }
+    public void expression() { }
 }

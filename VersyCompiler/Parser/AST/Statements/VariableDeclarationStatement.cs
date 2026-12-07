@@ -15,7 +15,5 @@ public class VariableDeclarationStatement : Statement{
         initialized        = assignedValue != null;
     }
 
-    public void statement() {
-        
-    }
+    public void statement() { }
 }
